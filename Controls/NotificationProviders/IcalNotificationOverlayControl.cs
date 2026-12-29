@@ -143,6 +143,7 @@ public class IcalNotificationOverlayControl : UserControl, INotifyPropertyChange
         {
             VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.Bold,
+            Classes = { "l-primary" },
             [!TextBlock.TextProperty] = new Avalonia.Data.Binding("NextEventSummary")
             {
                 Source = control
@@ -210,6 +211,7 @@ public class IcalNotificationOverlayControl : UserControl, INotifyPropertyChange
         {
             VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.Bold,
+            Classes = { "l-primary" },
             [!TextBlock.TextProperty] = new Avalonia.Data.Binding("CurrentEventSummary")
             {
                 Source = control
@@ -249,6 +251,7 @@ public class IcalNotificationOverlayControl : UserControl, INotifyPropertyChange
         {
             VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.Bold,
+            Classes = { "l-primary" },
             [!TextBlock.TextProperty] = new Avalonia.Data.Binding("NextEventSummary")
             {
                 Source = control
@@ -296,7 +299,6 @@ public class IcalNotificationOverlayControl : UserControl, INotifyPropertyChange
         var eventInfoItem = new ListBoxItem
         {
             FontSize = Application.Current?.FindResource("MainWindowBodyFontSize") as double? ?? 14,
-            Foreground = Application.Current?.FindResource("TextFillColorPrimaryBrush") as IBrush,
             Content = new ContentPresenter
             {
                 [!ContentPresenter.ContentProperty] = new Avalonia.Data.Binding("Element")
@@ -310,11 +312,14 @@ public class IcalNotificationOverlayControl : UserControl, INotifyPropertyChange
         var messageItem = new ListBoxItem
         {
             FontSize = Application.Current?.FindResource("MainWindowBodyFontSize") as double? ?? 14,
-            Foreground = Application.Current?.FindResource("TextFillColorPrimaryBrush") as IBrush,
             Content = new TextBlock
             {
                 VerticalAlignment = VerticalAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(12, 0),
+                Classes = { "l-primary" },
                 [!TextBlock.TextProperty] = new Avalonia.Data.Binding("Message")
                 {
                     Source = this
