@@ -119,5 +119,7 @@ dotnet build                              # 编译
 dotnet publish -p:CreateCipx=true          # 打包为 .cipx 插件包
 ```
 
+推送到 `main` 分支后，GitHub Actions 会自动构建并打包插件；完成后可在仓库的 Actions 运行记录中下载 `iCalClassIsland-cipx` artifact。
+
 ## 开源协议
 本软件采用GPLv3开源，图标来自米游社
